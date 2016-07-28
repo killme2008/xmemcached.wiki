@@ -1,3 +1,3 @@
-The documents are on googlecode,please visit them on googlecode.
 
-* [Documents](http://code.google.com/p/xmemcached/w/list)
+* [User Guide](User Guide]
+* [Xmemcached 中文用户指南](Xmemcached 中文用户指南)
