@@ -1,59 +1,5 @@
 
-
-# XMemcached Introduction #
-
-XMemcached is a new java memcached client. Maybe you don't know "memcached" so far, you can check [Here](http://code.google.com/p/memcached/). It is a free & open source, high-performance, distributed memory object caching system, generic in nature, but intended for use in speeding up dynamic web applications by alleviating database load. And many users use it as memory database too. Memcached talk with client with self define protocol, XMemcached is a java client for it.
-
-There are two java clients before: the official client base on traditional blocked IO, maintained by [Greg Whalin](http://www.whalin.com/memcached/), the [Spymemcached](http://code.google.com/p/spymemcached) based on java NIO, maintained by Dustin Sallings. And there are some improved version base on them too. So, what's advantage of XMemcached, why we need a new java client for Memcached?
-
-
-# XMemcached Features #
-
-## High performance ##
-XMemcached is a client which base on java NIO too, Java NIO is efficient (special under high concurrent), and use less resource than traditional blocked IO. The traditional blocked IO need create some connections to build a connection pool for improve efficiency. But NIO only need one connection (sure, NIO also support pool management), reduce the cost for thread creation and switch, it is more obvious under hight concurrent. So the performance of XMemcached and Spymemcached are very excellent, and in some point, XMemcached is more excellent than Spymemcached, you can check [Java Memcached Clients Benchmark](http://xmemcached.googlecode.com/svn/trunk/benchmark/benchmark.html) for details.
-
-
-## Binary and Text protocol ##
-XMemcached support all protocols of memcached, also included [Binary protocol](http://code.google.com/p/memcached/wiki/MemcacheBinaryProtocol) from Memcached 1.4.0.
-
-## Client distribution ##
-Memcached supports distribution by client, and XMemcached implements it, and supply implement of consistent hash algorithm.
-
-
-## Weighted server ##
-
-XMemcached can adjust weight of node for balance the load of memcached server, the weight is more high, the memcached server will store more data, and receive more load.
-
-
-## Dynamically add/remove server ##
-XMemcached can dynamically add/remove server, by JMX or programming, it is easy to extend server or replace server.
-
-
-## JMX Monitor/Control ##
-
-You can monitor or control XMemcached client by JMX, you can set some parameters, view the STAT. data, add or remove server etc.
-
-
-## Integration with Spring and Hibernate-memcached ##
-
-Just like many projects, XMemcached also support integration with Spring framework. [Hibernate-memcached](http://code.google.com/p/hibernate-memcached/) is a open source project, it can use memcached as secondary cache of hibernate, the default is Spymemcached, you can use XMemcached too.
-
-## NIO Connection Pool ##
-
-As mentioned before, Java NIO will use one connection for one memcached server at most time, but XMemcached can also support connection pool. You can create a few connections to build a connection pool to one memcached server, it can improve the performance under high concurrent environment, and it is transparent to user. You must assure the data's independence or synchronization of data, there is no synchronization between connections to a server, you must make sure the data are all independent, or you can use CAS for atomic operation.
-
-
-## Expendable ##
-
-XMemcached is implemented under java NIO framework[yanf4j](http://code.google.com/p/yanf4j/), with clear architecture. (yanf4j is combined into XMemcached after XMemcached 1.2.5). You can find the classes UML diagram of XMemcached here![http://www.blogjava.net/images/blogjava_net/killme2008/main.cld.jpg](http://www.blogjava.net/images/blogjava_net/killme2008/main.cld.jpg) .
-
-
-# User Guide #
-
-We will show you some examples from simple to complex, then you can learn XMemcached easily.
-
-
-## Dependence ##
+## Maven Dependence ##
 
 XMemcached depend on[slf4j](http://www.slf4j.org/)
 
@@ -683,4 +629,4 @@ There is a "sanitizeKeys" option in offical client, when you use URL as the key,
  memcachedClient.setSanitizeKeys(true);
 ```
 
-This feature is introducted since version 1.2.1.
+This feature is introduced since version 1.2.1.
