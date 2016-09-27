@@ -1,3 +1,50 @@
+
+Table of Contents
+=================
+
+  * [XMemcached简介](#xmemcached简介)
+  * [XMemcached的主要特性](#xmemcached的主要特性)
+    * [高性能](#高性能)
+    * [支持完整的协议](#支持完整的协议)
+    * [支持客户端分布](#支持客户端分布)
+    * [允许设置节点权重](#允许设置节点权重)
+    * [动态增删节点](#动态增删节点)
+    * [支持JMX](#支持jmx)
+    * [与Spring框架和Hibernate-memcached的集成](#与spring框架和hibernate-memcached的集成)
+    * [客户端连接池](#客户端连接池)
+    * [可扩展性](#可扩展性)
+  * [使用指南](#使用指南)
+    * [依赖包](#依赖包)
+    * [如果你使用maven](#如果你使用maven)
+    * [简单例子](#简单例子)
+    * [touch更新数据超时时间](#touch更新数据超时时间)
+    * [客户端分布](#客户端分布)
+    * [CAS操作](#cas操作)
+    * [更全面的例子](#更全面的例子)
+    * [迭代所有key](#迭代所有key)
+    * [Incr/Decr](#incrdecr)
+    * [命名空间](#命名空间)
+    * [查看统计信息](#查看统计信息)
+    * [SASL验证](#sasl验证)
+    * [高级主题](#高级主题)
+      * [与Spring框架集成](#与spring框架集成)
+        * [Spring 3.0和Builder配置](#spring-30和builder配置)
+      * [设置节点权重](#设置节点权重)
+      * [使用二进制协议](#使用二进制协议)
+      * [JMX支持](#jmx支持)
+      * [动态添加/删除节点](#动态添加删除节点)
+      * [Nio连接池](#nio连接池)
+      * [Failure模式和standby节点](#failure模式和standby节点)
+      * [与Kestrel交互](#与kestrel交互)
+      * [与tokyotyrant交互](#与tokyotyrant交互)
+      * [与Hibernate-memcached集成](#与hibernate-memcached集成)
+      * [压缩、sanitizeKeys等杂项](#压缩sanitizekeys等杂项)
+        * [数据压缩](#数据压缩)
+        * [packZeros](#packzeros)
+        * [sanitizeKeys](#sanitizekeys)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
 # XMemcached简介 #
 
 XMemcached是一个新java memcached client。也许你还不知道memcached是什么？可以先看看[这里](http://code.google.com/p/memcached/)。简单来说，Memcached 是一个高性能的分布式内存对象的key-value缓存系统，用于动态Web应用以减轻数据库负载，现在也有很多人将它作为内存式数据库在使用，memcached通过它的自定义协议与客户端交互，而XMemcached就是它的一个java客户端实现。
