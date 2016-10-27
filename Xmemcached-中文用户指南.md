@@ -10,7 +10,7 @@ Table of Contents
     * [允许设置节点权重](#允许设置节点权重)
     * [动态增删节点](#动态增删节点)
     * [支持JMX](#支持jmx)
-    * [与Spring框架和Hibernate-memcached的集成](#与spring框架和hibernate-memcached的集成)
+    * [与Spring框架的集成](#与spring框架的集成)
     * [客户端连接池](#客户端连接池)
     * [可扩展性](#可扩展性)
   * [使用指南](#使用指南)
