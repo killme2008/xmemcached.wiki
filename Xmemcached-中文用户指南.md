@@ -37,7 +37,6 @@ Table of Contents
       * [Failure模式和standby节点](#failure模式和standby节点)
       * [与Kestrel交互](#与kestrel交互)
       * [与tokyotyrant交互](#与tokyotyrant交互)
-      * [与Hibernate-memcached集成](#与hibernate-memcached集成)
       * [压缩、sanitizeKeys等杂项](#压缩sanitizekeys等杂项)
         * [数据压缩](#数据压缩)
         * [packZeros](#packzeros)
@@ -74,9 +73,9 @@ XMemcached允许通过JMX或者代码编程实现节点的动态添加或者移�
 
 XMemcached通过JMX暴露的一些接口，支持client本身的监控和调整，允许动态设置调优参数、查看统计数据、动态增删节点等。
 
-## 与Spring框架和Hibernate-memcached的集成 ##
+## 与Spring框架的集成 ##
 
-鉴于很多项目已经使用Spring作为IOC容器，因此XMemcached也提供了对Spring框架的集成支持。[Hibernate-memcached](http://code.google.com/p/hibernate-memcached/)是一个允许将memcached作为hibernate的二级缓存的开源项目，默认是使用Spymemcached，Xmemcached提供了对这个项目的支持，允许替换Spymemcached.
+鉴于很多项目已经使用Spring作为IOC容器，因此XMemcached也提供了对Spring框架的集成支持。
 
 ## 客户端连接池 ##
 
@@ -679,28 +678,6 @@ client.setPrimitiveAsString(true);
    builder.setTranscoder(new TokyoTyrantTranscoder());
    MemcachedClient memcachedClient=builder.build();
 ```
-
-### 与Hibernate-memcached集成 ###
-
-大多数配置与采用spymemcahed一样，具体请看hibernate-memcached的wiki页。如果使用
-xmemcached，首先需要将memcacheClientFactory 设置为XmemcachedClientFactory。
-
-| **Property** | **Value** |
-|:-------------|:----------|
-|hibernate.memcached.memcacheClientFactory | net.rubyeye.xmemcached.utils.hibernate.XmemcachedClientFactory |
-
-
-其他一般选项有很大不同：
-| **Property** | **Value** |
-|:-------------|:----------|
-|hibernate.memcached.servers | localhost:11211 localhost:11212|
-|ibernate.memcached.cacheTimeSeconds | 300       |
-|hibernate.memcached.keyStrategy    | HashCodeKeyStrategy |
-|hibernate.memcached.readBufferSize |DEFAULT\_SESSION\_READ\_BUFF\_SIZE |
-|hibernate.memcached.operationTimeout |DEFAULT\_OP\_TIMEOUT |
-|hibernate.memcached.hashAlgorithm  | NATIVE\_HASH,KETAMA\_HASH etc.|
-|hibernate.memcached.commandFactory | TextCommandFactory , BinaryCommandFactory |
-|hiberante.memcached.sessionLocator | ArrayMemcachedSessionLocator,KetamaMemcachedSessionLocator|
 
 ### 压缩、sanitizeKeys等杂项 ###
 
