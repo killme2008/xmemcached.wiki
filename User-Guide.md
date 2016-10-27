@@ -23,7 +23,6 @@ Table of Contents
       * [NIO Connection Pool](#nio-connection-pool)
       * [Talk with Kestrel](#talk-with-kestrel)
       * [Talk with tokyotyrant](#talk-with-tokyotyrant)
-      * [Integration with Hibernate-memcached](#integration-with-hibernate-memcached)
       * [Compression、sanitizeKeys and misc.](#compressionsanitizekeys-and-misc)
         * [Data compression](#data-compression)
         * [packZeros](#packzeros)
@@ -607,28 +606,6 @@ You can talk with TokyoTyrant by TokyoTyrantTranscoder, but TokyoTyrant doesn't 
    builder.setTranscoder(new TokyoTyrantTranscoder());
    MemcachedClient memcachedClient=builder.build();
 ```
-
-### Integration with Hibernate-memcached ###
-
-Like use spymemcahed, you can check wiki of hibernate-memcached, if use XMemcached, first you need set memcacheClientFactory to XmemcachedClientFactory.
-
-| **Property** | **Value** |
-|:-------------|:----------|
-|hibernate.memcached.memcacheClientFactory | net.rubyeye.xmemcached.utils.hibernate.XmemcachedClientFactory |
-
-
-And please note other properties, they have many difference:
-
-| **Property** | **Value** |
-|:-------------|:----------|
-|hibernate.memcached.servers | localhost:11211 localhost:11212|
-|ibernate.memcached.cacheTimeSeconds | 300       |
-|hibernate.memcached.keyStrategy    | HashCodeKeyStrategy |
-|hibernate.memcached.readBufferSize |DEFAULT\_SESSION\_READ\_BUFF\_SIZE |
-|hibernate.memcached.operationTimeout |DEFAULT\_OP\_TIMEOUT |
-|hibernate.memcached.hashAlgorithm  | NATIVE\_HASH,KETAMA\_HASH etc.|
-|hibernate.memcached.commandFactory | TextCommandFactory , BinaryCommandFactory |
-|hiberante.memcached.sessionLocator | ArrayMemcachedSessionLocator,KetamaMemcachedSessionLocator|
 
 ### Compression、sanitizeKeys and misc. ###
 
