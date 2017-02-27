@@ -101,6 +101,46 @@ Since XMemcached is based on NIO, so the process of communication is asynchronou
 
 It will timeout after 3 seconds, you will get a TimeoutException if no response in 3 second, you need handle the exception by your code. And you need handle InterruptException too, because the method use CountDownLatch.await(timeout) internally. And if MemcachedException occurred, it means some exceptions in XMemcached internal, just like encode/decode exception, or network failed.
 
+## AWS ElasticCache Client ##
+
+Since 2.3.0, xmemcached supports [AWS ElasticCache with node auto discovery mechanism ](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/AutoDiscovery.html).
+
+Create a client:
+
+```java
+import java.net.InetSocketAddress;
+
+import net.rubyeye.xmemcached.aws.AWSElasticCacheClient;
+import net.rubyeye.xmemcached.aws.ClusterConfigration;
+import net.rubyeye.xmemcached.command.BinaryCommandFactory;
+import net.rubyeye.xmemcached.command.TextCommandFactory;
+
+
+public class Test {
+    public static void main(String args[]) throws Exception {
+        String configEndpoint = "mycluster.fnjyzo.cfg.use1.cache.amazonaws.com";
+        Integer clusterPort = 11211;
+
+        AWSElasticCacheClient client =
+          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, 11211));
+        ClusterConfigration conf = client.getConfig();
+        System.out.println(conf.toString());
+        client.set("a", 0, 1);
+        System.out.println((Object)client.get("a"));
+    }
+}
+```
+
+`AWSElasticCacheClient` will poll the cluster configuration at startup and refresh it again every one minute by default.It can handle the nodes adding or removing by getting the new cluster configuration.You can change the default poll interval:
+
+```java
+ long pollIntervalMs = 30000L;  //half a minute.
+ AWSElasticCacheClient client =
+          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, 11211), pollIntervalMs);
+```
+
+Other constructors please see the javadoc.
+
 ## touch and getAndTouch ##
 
 Memcached 1.4 supports touch protocol to update cache item's expire time using key without value.
