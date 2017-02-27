@@ -4,6 +4,7 @@ Table of Contents
    * [Maven Dependence](#maven-dependence)
    * [If you use maven](#if-you-use-maven)
    * [Simple Example](#simple-example)
+   * [AWS ElasticCache Client](#aws-elasticcache-client)
    * [touch and getAndTouch](#touch-and-getandtouch)
    * [Client distribution](#client-distribution)
    * [CAS Operation](#cas-operation)
@@ -131,7 +132,7 @@ public class Test {
 }
 ```
 
-`AWSElasticCacheClient` will poll the cluster configuration at startup and refresh it again every one minute by default.It can handle the nodes adding or removing by getting the new cluster configuration.You can change the default poll interval:
+`AWSElasticCacheClient` will poll the cluster configuration at startup and refresh it every one minute by default.It can handle the nodes adding or removing when getting the new cluster configuration.You can change the default poll interval:
 
 ```java
  long pollIntervalMs = 30000L;  //half a minute.
