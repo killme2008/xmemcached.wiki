@@ -108,6 +108,8 @@ Xmemcached依赖[slf4j](http://www.slf4j.org/)
   </dependency>
 ```
 
+Find version on https://mvnrepository.com/artifact/com.googlecode.xmemcached/xmemcached.
+
 ## 简单例子 ##
 
 对于用户来说，最主要的功能是存取数据，假设我们有一个memcached节点IP地址或者域名是host，端口是11211，一个简单的存取数据的例子如下：
