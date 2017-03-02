@@ -33,10 +33,9 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ## Dependences ##
 
-XMemcached depend on[slf4j](http://www.slf4j.org/)
+XMemcached is only depend on [slf4j](http://www.slf4j.org/)
 
-You must download dependence or download whole XMemcached package with dependence before test following code.
-
+You must download dependence or [download](https://github.com/killme2008/xmemcached/releases) the whole XMemcached binary package with dependence before test following code.
 
 ## If you use maven ##
 
