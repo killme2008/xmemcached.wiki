@@ -1,7 +1,7 @@
 Table of Contents
 =================
 
-   * [Maven Dependence](#maven-dependence)
+   * [Dependences](#dependences)
    * [If you use maven](#if-you-use-maven)
    * [Simple Example](#simple-example)
    * [AWS ElasticCache Client](#aws-elasticcache-client)
@@ -31,7 +31,7 @@ Table of Contents
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
-## Maven Dependence ##
+## Dependences ##
 
 XMemcached depend on[slf4j](http://www.slf4j.org/)
 
@@ -40,7 +40,7 @@ You must download dependence or download whole XMemcached package with dependenc
 
 ## If you use maven ##
 
-If you build your project with maven, you can only add dependency to use XMemcached (only for 1.2.5+)
+If you build your project with maven or other build tools work with maven, you can add dependency to use XMemcached (only for 1.2.5+)
 
 ```xml
  <dependency>
@@ -49,6 +49,8 @@ If you build your project with maven, you can only add dependency to use XMemcac
        <version>${version}</version>
   </dependency>
 ```
+
+Find version on [https://mvnrepository.com/artifact/com.googlecode.xmemcached/xmemcached](https://mvnrepository.com/artifact/com.googlecode.xmemcached/xmemcached).
 
 ## Simple Example ##
 
@@ -123,7 +125,7 @@ public class Test {
         Integer clusterPort = 11211;
 
         AWSElasticCacheClient client =
-          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, 11211));
+          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, clusterPort));
         ClusterConfigration conf = client.getConfig();
         System.out.println(conf.toString());
         client.set("a", 0, 1);
@@ -137,10 +139,10 @@ public class Test {
 ```java
  long pollIntervalMs = 30000L;  //half a minute.
  AWSElasticCacheClient client =
-          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, 11211), pollIntervalMs);
+          new AWSElasticCacheClient(new InetSocketAddress(configEndpoint, clusterPort), pollIntervalMs);
 ```
 
-Other constructors please see the javadoc.
+Other constructors please see the [javadoc](http://fnil.net/docs/xmemcached/net/rubyeye/xmemcached/aws/AWSElasticCacheClient.html).
 
 ## touch and getAndTouch ##
 
