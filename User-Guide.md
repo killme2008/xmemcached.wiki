@@ -143,6 +143,17 @@ public class Test {
 
 Other constructors please see the [javadoc](http://fnil.net/docs/xmemcached/net/rubyeye/xmemcached/aws/AWSElasticCacheClient.html).
 
+Or you can use `AWSElasticCacheClientBuilder` to configure other valid settings:
+
+```java
+  AWSElasticCacheClientBuilder builder = new AWSElasticCacheClientBuilder("mycluster.fnjyzo.cfg.use1.cache.amazonaws.com:11211");
+  builder.setConnectionPoolSize(2);
+  builder.setEnableHealSession(false);
+  //other settings 
+  ......
+  AWSElasticCacheClient client = builder.build();
+```
+
 ## touch and getAndTouch ##
 
 Memcached 1.4 supports touch protocol to update cache item's expire time using key without value.
