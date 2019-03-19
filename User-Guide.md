@@ -586,6 +586,7 @@ XMemcached exposes service by RMI:
 And you can check these MBean by jconsole.
 
 It includes following MBeans:
+
 | MBean | Description |
 |:------|:------------|
 |net.rubyeye.xmemcached.monitor.StatisticsHandlerMBean | for Stat. Information of Client |
@@ -593,6 +594,7 @@ It includes following MBeans:
 |net.rubyeye.xmemcached.XMemcachedClientMBean | dynamically add/remove server, list avaiable servers|
 
 More JMX Options:
+
 | Option | Description|
 |:-------|:-----------|
 |-Dxmemcached.rmi.port | RMI port   |
